@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> Travel Destination</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+  overflow:hidden;
+  height:100vh;
+}
+
+/* Main Carousel */
+.carousel{
+  position:relative;
+  width:100%;
+  height:100vh;
+  overflow:hidden;
+}
+
+/* Slides wrapper */
+.slides{
+  position:absolute;
+  width:100%;
+  height:1000%;
+  transition:transform 1.2s cubic-bezier(.77,0,.18,1);
+}
+
+/* Each slide */
+.slide{
+  width:100%;
+  height:100vh;
+  background-size:cover;
+  background-position:center;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+}
+
+/* Glass overlay */
+.glass{
+  backdrop-filter: blur(15px);
+  background: rgba(255,255,255,0.15);
+  padding:40px 60px;
+  border-radius:20px;
+  color:white;
+  text-align:center;
+  animation: fadeUp 1s ease forwards;
+  opacity:0;
+  transform:translateY(30px);
+}
+
+/* Text animation */
+.slide.active .glass{
+  opacity:1;
+  transform:translateY(0);
+}
+
+h1{
+  font-size:3rem;
+}
+
+p{
+  margin-top:10px;
+  font-size:1.2rem;
+}
+
+/* Side navigation */
+.nav{
+  position:absolute;
+  right:20px;
+  top:50%;
+  transform:translateY(-50%);
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.nav span{
+  width:12px;
+  height:12px;
+  background:white;
+  opacity:0.4;
+  border-radius:50%;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.nav span.active{
+  opacity:1;
+  transform:scale(1.3);
+}
+
+@keyframes fadeUp{
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="carousel">
+  <div class="slides" id="slides">
+
+    <div class="slide active" style="background-image:url('https://www.willflyforfood.net/wp-content/uploads/2019/07/fira-oia-hike17.jpg.webp');">
+      <div class="glass"><p>Santorini, Greece</p></div>
+    </div>
+
+    <div class="slide" style="background-image:url('https://www.worldatlas.com/upload/88/3b/8e/pura-ulun-danu-bratan-temple-bali-indonesia-guitar-photographer.jpg');">
+      <div class="glass"><p>Bali, Indonesia</p></div>
+    </div>
+
+    <div class="slide" style="background-image:url('https://www.travelandleisure.com/thmb/yKEsIvLEVHInN29WNn2dGtTr-o0=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/16-paris-social-niche1115-900afa6960d645c689a756d16a7844f0.jpg');">
+      <div class="glass"><p>Paris, France</p></div>
+    </div>
+
+    <div class="slide" style="background-image:url('https://media.gettyimages.com/id/1309800081/photo/aerial-skyline-of-downtown-dubai-filled-with-modern-skyscrapers-in-the-uae.jpg?s=612x612&w=0&k=20&c=orkFiqjh_sEeFuSoTdbA0Z8kkWw1Yo23mW8gty-wauY=');">
+      <div class="glass"><p>Dubai, UAE</p></div>
+    </div>
+
+    <div class="slide" style="background-image:url('https://afar.brightspotcdn.com/dims4/default/d87623f/2147483647/strip/true/crop/3000x1583+0+203/resize/527x278!/quality/90/?url=https://k3-prod-afar-media.s3.us-west-2.amazonaws.com/brightspot/5f/aa/d8bd000543c68191b174aa9505ac/dive-jetty-at-diving-school.jpg');">
+      <div class="glass"><p>Maldives</p></div>
+    </div>
+
+    <div class="slide" style="background-image:url('https://media.gettyimages.com/id/2050036047/photo/street-with-shops-and-restaurants-in-shinjuku-district-in-tokyo-japan.jpg?s=612x612&w=0&k=20&c=HPJ53SedLaUjREFYuOcgzwv6sj8JYSrgPwohAuY2TpA=');">
+      <div class="glass"><p>Tokyo, Japan</p></div>
+    </div>
+
+    <div class="slide" style="background-image:url('https://media.gettyimages.com/id/157508804/photo/manhattan-new-york-city-sunset.jpg?s=612x612&w=0&k=20&c=mVht4pN-q71z3cgiIQoJXaecbSqDeedv1yqsMPmGiwQ=');">
+      <div class="glass"><p>New York City, USA</p></div>
+    </div>
+
+    <div class="slide" style="background-image:url('https://media.gettyimages.com/id/2180187786/photo/rome-cityscape-with-coliseum-and-roman-forum-on-a-sunny-day-aerial-view-italy.jpg?s=612x612&w=0&k=20&c=sdAPHUTllujUiUHF0bf-EtXlraEwBeXL_vTy9x7thK0=');">
+      <div class="glass"><p>Rome, Italy</p></div>
+    </div>
+
+    <div class="slide" style="background-image:url('https://onegirlwholeworld.com/wp-content/uploads/2019/12/cappadocia_turkey_IMG_9608-1024x768.jpeg');">
+      <div class="glass"><p>Cappadocia, Turkey</p></div>
+    </div>
+
+    <div class="slide" style="background-image:url('https://media.gettyimages.com/id/1436540569/photo/sunrise-at-altenalp-turm-switzerland.jpg?s=612x612&w=0&k=20&c=wIBSaAecPWMM8tYdzbIEpnPAc1Kqn_StCaKRWL11kGA=');">
+      <div class="glass"><p>Swiss Alps, Switzerland</p></div>
+    </div>
+
+  </div>
+
+  <div class="nav" id="nav"></div>
+</div>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+const slidesContainer = document.getElementById('slides');
+const nav = document.getElementById('nav');
+let current = 0;
+const total = slides.length;
+
+/* Create side dots */
+for(let i=0;i<total;i++){
+  const dot = document.createElement('span');
+  if(i===0) dot.classList.add('active');
+  dot.addEventListener('click',()=>{
+    current=i;
+    update();
+  });
+  nav.appendChild(dot);
+}
+
+function update(){
+  slidesContainer.style.transform = `translateY(-${current*100}vh)`;
+  slides.forEach(s=>s.classList.remove('active'));
+  slides[current].classList.add('active');
+  document.querySelectorAll('.nav span').forEach(d=>d.classList.remove('active'));
+  document.querySelectorAll('.nav span')[current].classList.add('active');
+}
+
+function autoSlide(){
+  current = (current+1)%total;
+  update();
+}
+
+setInterval(autoSlide,5000);
+</script>
+
+</body>
+</html>
